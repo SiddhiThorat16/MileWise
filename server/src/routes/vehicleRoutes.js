@@ -1,10 +1,14 @@
-// E:\Frigga Cloud Company\MileWise\server\src\routes\vehicleRoutes.js
-
 
 const express = require("express");
 const router = express.Router();
 
 const protect = require("../middleware/authMiddleware");
+const validateRequest = require("../middleware/validationMiddleware");
+
+const {
+  vehicleValidation,
+  mongoIdValidation,
+} = require("../middleware/validators");
 
 const {
   addVehicle,
@@ -14,22 +18,22 @@ const {
   deleteVehicle,
 } = require("../controllers/vehicleController");
 
-// Protect all vehicle routes
 router.use(protect);
 
-// Add vehicle
-router.post("/", addVehicle);
+router.post("/", vehicleValidation, validateRequest, addVehicle);
 
-// Get all vehicles
 router.get("/", getVehicles);
 
-// Get vehicle by ID
-router.get("/:id", getVehicleById);
+router.get("/:id", mongoIdValidation, validateRequest, getVehicleById);
 
-// Update vehicle
-router.put("/:id", updateVehicle);
+router.put(
+  "/:id",
+  mongoIdValidation,
+  vehicleValidation,
+  validateRequest,
+  updateVehicle
+);
 
-// Delete vehicle
-router.delete("/:id", deleteVehicle);
+router.delete("/:id", mongoIdValidation, validateRequest, deleteVehicle);
 
 module.exports = router;

@@ -5,6 +5,13 @@ const express = require("express");
 const router = express.Router();
 
 const protect = require("../middleware/authMiddleware");
+const validateRequest = require("../middleware/validationMiddleware");
+
+const {
+  serviceRecordValidation,
+  mongoIdValidation,
+  vehicleIdValidation,
+} = require("../middleware/validators");
 
 const {
   addServiceRecord,
@@ -16,10 +23,31 @@ const {
 
 router.use(protect);
 
-router.post("/vehicle/:vehicleId", addServiceRecord);
-router.get("/vehicle/:vehicleId", getServiceRecords);
-router.get("/:id", getServiceRecordById);
-router.put("/:id", updateServiceRecord);
-router.delete("/:id", deleteServiceRecord);
+router.post(
+  "/vehicle/:vehicleId",
+  vehicleIdValidation,
+  serviceRecordValidation,
+  validateRequest,
+  addServiceRecord
+);
+
+router.get(
+  "/vehicle/:vehicleId",
+  vehicleIdValidation,
+  validateRequest,
+  getServiceRecords
+);
+
+router.get("/:id", mongoIdValidation, validateRequest, getServiceRecordById);
+
+router.put(
+  "/:id",
+  mongoIdValidation,
+  serviceRecordValidation,
+  validateRequest,
+  updateServiceRecord
+);
+
+router.delete("/:id", mongoIdValidation, validateRequest, deleteServiceRecord);
 
 module.exports = router;

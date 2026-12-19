@@ -2,66 +2,99 @@
 const Vehicle = require("../models/Vehicle");
 const ServiceRecord = require("../models/ServiceRecord");
 
-const getMaintenanceOverview = async (req, res) => {
+const getMaintenance = async (req, res) => {
   try {
     const vehicles = await Vehicle.find({ owner: req.user._id });
 
-    const vehicleIds = vehicles.map((vehicle) => vehicle._id);
-
-    const records = await ServiceRecord.find({
-      owner: req.user._id,
-      vehicle: { $in: vehicleIds },
-      $or: [
-        { nextServiceDate: { $exists: true, $ne: null } },
-        { nextServiceOdometer: { $exists: true, $ne: null } },
-      ],
-    }).populate("vehicle", "brand model registrationNumber odometer");
+    const maintenanceItems = [];
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    const maintenance = records.map((record) => {
-      const dueDate = record.nextServiceDate
-        ? new Date(record.nextServiceDate)
-        : null;
+    for (const vehicle of vehicles) {
+      const records = await ServiceRecord.find({
+        vehicle: vehicle._id,
+        owner: req.user._id,
+        $or: [
+          { nextServiceDate: { $exists: true, $ne: null } },
+          { nextServiceOdometer: { $exists: true, $ne: null } },
+        ],
+      }).sort({ serviceDate: -1 });
 
-      if (dueDate) dueDate.setHours(0, 0, 0, 0);
+      for (const record of records) {
+        const hasDate = Boolean(record.nextServiceDate);
+        const hasOdometer =
+          record.nextServiceOdometer !== undefined &&
+          record.nextServiceOdometer !== null;
 
-      const dateOverdue = dueDate && dueDate < today;
+        const dueDate = hasDate
+          ? new Date(record.nextServiceDate)
+          : null;
 
-      const kmOverdue =
-        record.nextServiceOdometer !== undefined &&
-        record.vehicle &&
-        record.vehicle.odometer >= record.nextServiceOdometer;
+        if (dueDate) {
+          dueDate.setHours(0, 0, 0, 0);
+        }
 
-      let status = "Upcoming";
+        const dateOverdue = dueDate && dueDate < today;
+        const odometerOverdue =
+          hasOdometer &&
+          vehicle.odometer >= record.nextServiceOdometer;
 
-      if (dateOverdue || kmOverdue) {
-        status = "Overdue";
+        const dateUpcoming =
+          dueDate &&
+          dueDate >= today &&
+          dueDate <= new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000);
+
+        const odometerUpcoming =
+          hasOdometer &&
+          record.nextServiceOdometer > vehicle.odometer &&
+          record.nextServiceOdometer - vehicle.odometer <= 1000;
+
+        let status = "Upcoming";
+
+        if (dateOverdue || odometerOverdue) {
+          status = "Overdue";
+        } else if (!dateUpcoming && !odometerUpcoming) {
+          status = "Scheduled";
+        }
+
+        maintenanceItems.push({
+          _id: record._id,
+          vehicleId: vehicle._id,
+          vehicleName: `${vehicle.brand} ${vehicle.model}`,
+          registrationNumber: vehicle.registrationNumber,
+          currentOdometer: vehicle.odometer,
+          serviceType: record.serviceType,
+          nextServiceDate: record.nextServiceDate || null,
+          nextServiceOdometer: hasOdometer
+            ? record.nextServiceOdometer
+            : null,
+          remainingKilometres: hasOdometer
+            ? Math.max(0, record.nextServiceOdometer - vehicle.odometer)
+            : null,
+          status,
+        });
       }
+    }
 
-      return {
-        _id: record._id,
-        serviceType: record.serviceType,
-        nextServiceDate: record.nextServiceDate,
-        nextServiceOdometer: record.nextServiceOdometer,
-        vehicle: record.vehicle,
-        status,
-      };
+    maintenanceItems.sort((a, b) => {
+      const priority = { Overdue: 0, Upcoming: 1, Scheduled: 2 };
+      return priority[a.status] - priority[b.status];
     });
 
     res.status(200).json({
       success: true,
-      count: maintenance.length,
-      maintenance,
+      count: maintenanceItems.length,
+      maintenanceItems,
     });
   } catch (error) {
-    console.error("Maintenance error:", error.message);
+    console.error("Maintenance error:", error);
+
     res.status(500).json({
       success: false,
-      message: "Unable to fetch maintenance overview.",
+      message: "Failed to fetch maintenance information.",
     });
   }
 };
 
-module.exports = { getMaintenanceOverview };
+module.exports = { getMaintenance };

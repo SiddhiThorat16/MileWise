@@ -3,12 +3,8 @@ const express = require("express");
 const router = express.Router();
 
 const protect = require("../middleware/authMiddleware");
-const {
-  getMaintenanceOverview,
-} = require("../controllers/maintenanceController");
+const { getMaintenance } = require("../controllers/maintenanceController");
 
-router.use(protect);
-
-router.get("/", getMaintenanceOverview);
+router.get("/", protect, getMaintenance);
 
 module.exports = router;

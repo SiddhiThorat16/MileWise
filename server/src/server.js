@@ -10,6 +10,7 @@ const vehicleRoutes = require("./routes/vehicleRoutes");
 const serviceRecordRoutes = require("./routes/serviceRecordRoutes");
 const maintenanceRoutes = require("./routes/maintenanceRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const expenseRoutes = require("./routes/expenseRoutes");
 
 dotenv.config();
 
@@ -31,6 +32,7 @@ app.use("/api/vehicles", vehicleRoutes);
 app.use("/api/service-records", serviceRecordRoutes);
 app.use("/api/maintenance", maintenanceRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/expenses", expenseRoutes);
 
 // Welcome route
 app.get("/", (req, res) => {

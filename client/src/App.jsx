@@ -1,22 +1,39 @@
+// E:/Frigga Cloud Company/MileWise/client/src/App.jsx
+
+import { Navigate, Route, Routes } from "react-router-dom";
+
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import Garage from "./pages/Garage";
+import ServiceHistory from "./pages/ServiceHistory";
+import Maintenance from "./pages/Maintenance";
+import ExpenseSummary from "./pages/ExpenseSummary";
 
 function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100">
-      <div className="bg-white p-10 rounded-2xl shadow-lg text-center">
-        <h1 className="text-4xl font-bold text-blue-900">
-          MileWise
-        </h1>
+    <AuthProvider>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
 
-        <p className="mt-3 text-gray-600">
-          Smart Vehicle Management System
-        </p>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-        <button className="mt-6 bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-800">
-          Get Started
-        </button>
-      </div>
-    </div>
-  )
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/garage" element={<Garage />} />
+          <Route path="/service-history" element={<ServiceHistory />} />
+          <Route path="/maintenance" element={<Maintenance />} />
+          <Route path="/expenses" element={<ExpenseSummary />} />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </AuthProvider>
+  );
 }
 
-export default App
+export default App;
