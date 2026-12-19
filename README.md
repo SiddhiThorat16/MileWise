@@ -1,8 +1,8 @@
 # MileWise – Smart Vehicle Management System
 
-**MileWise** is a MERN-stack web application that helps individual car owners and families manage their vehicles, service records, maintenance schedules, and vehicle-related expenses through a centralized platform.
+**MileWise** is a MERN-stack web application designed to help individual car owners and families manage their vehicles, service records, maintenance schedules, and vehicle-related expenses through a centralized platform.
 
-The application provides a simple dashboard to monitor vehicle information, maintain service history, track upcoming maintenance, and understand vehicle maintenance expenses.
+The application provides an intuitive dashboard to monitor vehicle information, maintain service history, track upcoming maintenance, and analyse vehicle maintenance expenses.
 
 ---
 
@@ -19,7 +19,7 @@ The application provides a simple dashboard to monitor vehicle information, main
 - View registered vehicle details.
 - Update vehicle information.
 - Delete vehicles.
-- Manage details such as brand, model, registration number, manufacturing year, fuel type, and odometer reading.
+- Manage vehicle details such as brand, model, registration number, manufacturing year, fuel type, and odometer reading.
 
 ### 3. Service History
 - Maintain vehicle service records.
@@ -36,7 +36,7 @@ The application provides a simple dashboard to monitor vehicle information, main
 - View total vehicle maintenance expenses.
 - Analyse monthly expenses.
 - Compare expenses across vehicles.
-- View service-related expense information through charts and summaries.
+- Visualize service-related expenses through charts and summaries.
 
 ### 6. Dashboard
 - View vehicle and service statistics.
@@ -69,24 +69,24 @@ The application provides a simple dashboard to monitor vehicle information, main
 MileWise follows a client-server architecture.
 
 ```text
-                MILEWISE APPLICATION
+                 MILEWISE APPLICATION
+                          |
+              +-----------+-----------+
+              |                       |
+        React Frontend          Express Backend
+              |                       |
+         React Router              REST APIs
+         Axios                     Controllers
+         Tailwind CSS              Middleware
+              |                       |
+              +----------+------------+
                          |
-             +-----------+-----------+
-             |                       |
-       React Frontend          Express Backend
-             |                       |
-       React Router             REST APIs
-       Axios                     Controllers
-       Tailwind CSS              Middleware
-             |                       |
-             +----------+------------+
-                        |
-                  MongoDB Atlas
-                        |
-             Users | Vehicles | Service Records
+                   MongoDB Atlas
+                         |
+              Users | Vehicles | Service Records
 ```
 
-**Application Flow:**
+### Application Flow
 
 1. Users interact with the React frontend.
 2. Axios sends HTTP requests to the Express.js backend.
@@ -114,7 +114,6 @@ MileWise/
 │   │   ├── App.jsx
 │   │   ├── index.css
 │   │   └── main.jsx
-│   ├── .env
 │   ├── package.json
 │   └── vite.config.js
 │
@@ -126,7 +125,6 @@ MileWise/
 │   │   ├── models/
 │   │   ├── routes/
 │   │   └── server.js
-│   ├── .env
 │   ├── .env.example
 │   └── package.json
 │
@@ -174,7 +172,7 @@ JWT_SECRET=your_secret_key
 CLIENT_URL=http://localhost:5173
 ```
 
-Replace the placeholder values with your own MongoDB connection string and a secure JWT secret.
+Replace the placeholder values with your own MongoDB connection string and a strong JWT secret.
 
 Start the backend:
 
@@ -190,7 +188,7 @@ http://localhost:5000
 
 ### 3. Set Up the Frontend
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd client
@@ -261,26 +259,46 @@ User-specific access is enforced through authenticated backend requests and owne
 
 ## Testing
 
-The application is being tested using:
+The application development and verification process includes:
 
 - **Postman:** API endpoint testing, authentication, and request validation.
-- **MongoDB Atlas:** Database connectivity and data persistence.
-- **Browser testing:** Frontend navigation and application workflows.
-- **Manual testing:** Vehicle management, service records, maintenance tracking, and expense calculations.
+- **MongoDB Atlas:** Database connectivity and data persistence verification.
+- **Browser Testing:** Frontend navigation and application workflow verification.
+- **Manual Testing:** Vehicle management, service records, maintenance tracking, and expense calculations.
 
 ---
 
 ## AI-Assisted Development – Code0
 
-Code0 is used as an AI-assisted development tool during the project.
+Code0, an AI-powered VS Code extension, was used during the development of MileWise to assist with project understanding, security reviews, API analysis, and application quality assessment.
 
-The following information will document actual usage:
+The following activities were performed using Code0:
 
-| Development Activity | AI Assistance | Independent Verification |
-|---|---|---|
-| Project structure analysis | Reviewed the existing project structure and explained the frontend-backend architecture. | Checked the folders, configuration files, and application entry points. |
+### Activity 1: Project Structure and Architecture Analysis
 
-Additional activities, actual prompts, assistance received, and independently verified outcomes will be documented as development progresses.
+- **AI Assistance:** Reviewed the existing project structure and explained the frontend-backend architecture, technology stack, and recommended application organization.
+- **Independent Verification:** Inspected project folders, configuration files, dependencies, and application entry points.
+- **Outcome:** Gained a clearer understanding of the MERN architecture and the responsibilities of different project components.
+
+### Activity 2: Authentication and Security Review
+
+- **AI Assistance:** Reviewed user registration, login, JWT authentication, password hashing, authentication middleware, and protected routes. Identified potential security concerns, including browser-accessible token storage, missing login rate limiting, and limited password policy.
+- **Independent Verification:** Checked the findings against `authController.js`, `authMiddleware.js`, `AuthContext.jsx`, and `api.js`.
+- **Outcome:** Improved understanding of authentication, authorization, token management, and potential security improvements. No files were modified during the review.
+
+### Activity 3: Vehicle and Service Record API Review
+
+- **AI Assistance:** Analysed vehicle and service record CRUD operations, Express routes, controllers, Mongoose models, validation middleware, and user ownership checks. Identified potential data-integrity and update-validation edge cases.
+- **Independent Verification:** Inspected the existing backend routes, controllers, models, and validators. Reviewed suggested Postman testing scenarios.
+- **Outcome:** Improved understanding of REST API development, MongoDB relationships, input validation, and user-specific data access. No files were modified and no tests were run during this review.
+
+### Activity 4: Dashboard, Maintenance, and Expense Review
+
+- **AI Assistance:** Reviewed dashboard statistics, maintenance reminder calculations, expense summaries, Axios service functions, and frontend-backend data flow. Identified potential issues involving reminder counts, date boundaries, monthly calculations, and deleted vehicles.
+- **Independent Verification:** Inspected the frontend service modules, backend controllers, and corresponding pages. Reviewed the recommended manual testing scenarios.
+- **Outcome:** Improved understanding of data aggregation, maintenance scheduling, expense analytics, and frontend-backend integration. No files were modified and no tests were run during this review.
+
+**AI Usage Approach:** Code0 was used as a development assistant for analysis and review. Its suggestions were checked against the existing implementation to improve understanding and support independent verification.
 
 ---
 
@@ -288,7 +306,7 @@ Additional activities, actual prompts, assistance received, and independently ve
 
 - Email notifications for upcoming maintenance.
 - Downloadable vehicle expense reports.
-- Service reminders based on configurable schedules.
+- Configurable service reminders.
 - Improved analytics and vehicle expense insights.
 - Deployment for public access.
 
@@ -298,8 +316,8 @@ Additional activities, actual prompts, assistance received, and independently ve
 
 **Siddhi Thorat**
 
-- GitHub: [SiddhiThorat16](https://github.com/SiddhiThorat16)
-- Project Repository: [MileWise](https://github.com/SiddhiThorat16/MileWise)
+- GitHub Profile: [SiddhiThorat16](https://github.com/SiddhiThorat16)
+- Project Repository: [MileWise – Smart Vehicle Management System](https://github.com/SiddhiThorat16/MileWise)
 
 ---
 
